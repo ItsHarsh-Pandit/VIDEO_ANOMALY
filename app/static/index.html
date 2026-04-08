@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Anomaly Detection — AI-Powered Surveillance Analysis</title>
+    <meta name="description" content="Upload videos and instantly detect anomalies using AI-powered motion analysis and optical flow features.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-gradient-orb bg-orb-1"></div>
+    <div class="bg-gradient-orb bg-orb-2"></div>
+    <div class="bg-gradient-orb bg-orb-3"></div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-inner">
+            <div class="logo" id="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                </div>
+                <span class="logo-text">AnomalyAI</span>
+                <span class="logo-badge">v2.0</span>
+            </div>
+            <nav class="header-nav">
+                <div class="status-pill" id="model-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking model...</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    AI-Powered Detection
+                </div>
+                <h1 id="hero-title">Video Anomaly <span class="text-gradient">Detection</span></h1>
+                <p class="hero-subtitle">Upload any surveillance or activity video and our trained AI model will analyze motion patterns, optical flow, and behavioral cues to instantly detect anomalies.</p>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload-section">
+            <div class="upload-card" id="upload-card">
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="video-input" accept="video/mp4,video/avi,video/mov,video/mkv,video/wmv,video/webm" hidden>
+                    
+                    <!-- Default State -->
+                    <div class="upload-default" id="upload-default">
+                        <div class="upload-icon-wrap">
+                            <div class="upload-icon-ring"></div>
+                            <div class="upload-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Drop your video here</h3>
+                        <p>or <span class="upload-browse" id="browse-btn">browse files</span></p>
+                        <div class="upload-formats">
+                            <span class="format-tag">MP4</span>
+                            <span class="format-tag">AVI</span>
+                            <span class="format-tag">MOV</span>
+                            <span class="format-tag">MKV</span>
+                            <span class="format-tag">WEBM</span>
+                        </div>
+                        <p class="upload-limit">Maximum file size: 200MB</p>
+                    </div>
+
+                    <!-- File Selected State -->
+                    <div class="upload-selected hidden" id="upload-selected">
+                        <div class="selected-file-info">
+                            <div class="file-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                </svg>
+                            </div>
+                            <div class="file-details">
+                                <span class="file-name" id="file-name">video.mp4</span>
+                                <span class="file-size" id="file-size">12.4 MB</span>
+                            </div>
+                            <button class="file-remove" id="file-remove" aria-label="Remove file">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+                        <div class="video-preview-container" id="video-preview-container">
+                            <video id="video-preview" muted></video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="analyze-btn hidden" id="analyze-btn">
+                    <span class="btn-content">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        Analyze Video
+                    </span>
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Processing Section -->
+        <section class="processing-section hidden" id="processing-section">
+            <div class="processing-card">
+                <div class="processing-visual">
+                    <div class="scan-ring ring-1"></div>
+                    <div class="scan-ring ring-2"></div>
+                    <div class="scan-ring ring-3"></div>
+                    <div class="scan-core">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    </div>
+                </div>
+                <h3 class="processing-title">Analyzing Video</h3>
+                <div class="processing-steps">
+                    <div class="step active" id="step-upload">
+                        <div class="step-icon"><div class="step-spinner"></div></div>
+                        <span>Uploading video</span>
+                    </div>
+                    <div class="step" id="step-motion">
+                        <div class="step-icon"><div class="step-spinner"></div></div>
+                        <span>Extracting motion features</span>
+                    </div>
+                    <div class="step" id="step-flow">
+                        <div class="step-icon"><div class="step-spinner"></div></div>
+                        <span>Computing optical flow</span>
+                    </div>
+                    <div class="step" id="step-predict">
+                        <div class="step-icon"><div class="step-spinner"></div></div>
+                        <span>Running AI prediction</span>
+                    </div>
+                </div>
+                <div class="processing-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="results-section">
+            <!-- Main Verdict Card -->
+            <div class="verdict-card" id="verdict-card">
+                <div class="verdict-icon" id="verdict-icon">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="verdict-info">
+                    <span class="verdict-label">Detection Result</span>
+                    <h2 class="verdict-text" id="verdict-text">Normal</h2>
+                    <p class="verdict-desc" id="verdict-desc">No anomalous activity was detected in this video.</p>
+                </div>
+                <div class="verdict-confidence" id="verdict-confidence">
+                    <div class="confidence-ring-container">
+                        <svg class="confidence-ring" viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="52" />
+                            <circle class="ring-progress" id="confidence-ring-progress" cx="60" cy="60" r="52" />
+                        </svg>
+                        <div class="confidence-value" id="confidence-value">0%</div>
+                    </div>
+                    <span class="confidence-label">Confidence</span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-time">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-duration">—</span>
+                        <span class="stat-label">Duration</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-frames">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-frames">—</span>
+                        <span class="stat-label">Frames</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-res">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-resolution">—</span>
+                        <span class="stat-label">Resolution</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-speed">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-processing">—</span>
+                        <span class="stat-label">Analysis Time</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Analysis -->
+            <div class="analysis-grid">
+                <!-- Motion Timeline Chart -->
+                <div class="chart-card" id="timeline-card">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            Motion Timeline
+                        </h3>
+                        <span class="card-badge" id="motion-badge">Live Analysis</span>
+                    </div>
+                    <div class="chart-container" id="motion-chart">
+                        <canvas id="motion-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Feature Breakdown -->
+                <div class="features-card" id="features-card">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            Feature Breakdown
+                        </h3>
+                    </div>
+                    <div class="features-list" id="features-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Confidence Breakdown -->
+                <div class="confidence-card" id="confidence-card">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                            Confidence Breakdown
+                        </h3>
+                    </div>
+                    <div class="confidence-bars" id="confidence-bars">
+                        <div class="conf-item">
+                            <div class="conf-label">
+                                <span class="conf-dot conf-dot-normal"></span>
+                                <span>Normal</span>
+                            </div>
+                            <div class="conf-bar-track">
+                                <div class="conf-bar-fill conf-bar-normal" id="conf-bar-normal" style="width: 0%"></div>
+                            </div>
+                            <span class="conf-value" id="conf-value-normal">0%</span>
+                        </div>
+                        <div class="conf-item">
+                            <div class="conf-label">
+                                <span class="conf-dot conf-dot-anomaly"></span>
+                                <span>Anomaly</span>
+                            </div>
+                            <div class="conf-bar-track">
+                                <div class="conf-bar-fill conf-bar-anomaly" id="conf-bar-anomaly" style="width: 0%"></div>
+                            </div>
+                            <span class="conf-value" id="conf-value-anomaly">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Analysis Button -->
+            <div class="new-analysis-wrap">
+                <button class="new-analysis-btn" id="new-analysis-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    Analyze Another Video
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <div class="footer-inner">
+            <p>Built with <span class="footer-heart">♥</span> using Random Forest + OpenCV | Video Anomaly Detection Project</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
